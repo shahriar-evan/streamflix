@@ -42,7 +42,8 @@ function AdSenseUnit({ slim }) {
 export function AdBanner({ onGoPro, index = 0, slim = false }) {
   const { pro } = usePlan()
   if (pro) return null
-  if (ADSENSE_CLIENT) return <AdSenseUnit slim={slim} />
+  // Until AdSense approves the site and a banner slot exists, keep the house creatives (no blank boxes)
+  if (ADSENSE_CLIENT && ADSENSE_SLOT_BANNER) return <AdSenseUnit slim={slim} />
   const c = CREATIVES[index % CREATIVES.length]
   return (
     <div className={`adbanner ${slim ? 'slim' : ''}`} style={{ background: c.bg }}>

@@ -27,6 +27,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title: `${SITE_NAME} — ${SITE_TAGLINE}`, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
   ...(GOOGLE_VERIFICATION && { verification: { google: GOOGLE_VERIFICATION } }),
+  ...(ADSENSE_CLIENT && { other: { 'google-adsense-account': ADSENSE_CLIENT } }),
   category: 'sports',
 }
 
