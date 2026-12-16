@@ -9,6 +9,7 @@ import PlayerPanel, { goPro } from './PlayerPanel'
 import { AdBanner } from './Ads'
 import usePlayer from './usePlayer'
 import LiveCentre from './LiveCentre'
+import WatchLive from './WatchLive'
 
 export function ChanStatus({ ch }) {
   const st = channelStatus(ch)
@@ -51,11 +52,12 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
 
         {channels.length ? (
           <PlayerPanel player={player} adKey={match.id} allServers />
-        ) : match.sport === 'cricket' && match.status !== 'upcoming' ? (
-          <LiveCentre match={match} fallback={noStream} />
+        ) : match.status !== 'finished' ? (
+          <WatchLive match={match} />
         ) : (
           noStream
         )}
+        {!channels.length && match.sport === 'cricket' && match.status !== 'upcoming' && <LiveCentre match={match} fallback={null} />}
 
         <div className="scoreboard">
           <StatusBadge m={match} />
@@ -94,6 +96,7 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
             ))}
           </div>
         </section>}
+        {channels.length > 0 && match.status !== 'finished' && <WatchLive match={match} compact />}
       </div>
 
       <aside className="watch-side">

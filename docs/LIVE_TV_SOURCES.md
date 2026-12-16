@@ -61,3 +61,41 @@ Add a source only if it is the broadcaster's own public stream, or a stream you 
 It appears under **Premium** with the "Watch officially" panel.
 
 **Once you hold a licence** for a channel, move it from `LICENSED_CHANNELS` to `CHANNELS` and add the licensed stream URL under `servers`. If it uses DRM (Widevine or FairPlay), the player needs a DRM-capable library such as Shaka Player with the licence server URL the rights holder gives you.
+
+---
+
+# Match page: "Watch Live"
+
+When a live or upcoming match has no free stream, its page shows a Sportzfy-style **Watch Live** stage above the live score. The stage has the match title, a LIVE badge and a big play button. Tapping it lists the **official broadcasters for the viewer's country**: the country comes from Vercel's `x-vercel-ip-country` header and can be changed in a dropdown, which is remembered. Each broadcaster opens its own platform ("Watch ↗"). Live footage from those services can't play inside LiveSports, because none of them allow embedding.
+
+When a match **does** have free channels, the video player plays the best working one, as before, and a compact official-broadcaster block appears under it.
+
+## Match → broadcaster mapping (`lib/broadcasters.js`)
+| Match | Country → official service | Confidence |
+|---|---|---|
+| Cricket, India home series ("… tour of India") | India: JioHotstar / Star Sports · USA, Canada: Willow · UK, Ireland: TNT Sports · Australia: Kayo (Fox Cricket) | Rights confirmed for the Dec 2026 India v Sri Lanka ODIs (Wisden, TechRadar, Outlook India) |
+| Cricket, Bangladesh team | Bangladesh: T Sports, Toffee | Usual rights holder; check the listing |
+| Cricket, anything else | That country's usual cricket rights holder (Malaysia: Astro, per the ICC broadcaster guide) | Usual rights holder; check the listing |
+| Football, Premier League | UK: Sky Sports, TNT Sports · USA: Peacock · Bangladesh: T Sports/Toffee · Malaysia: Astro | Usual rights holder |
+| Football, Champions League | UK, Ireland: TNT Sports · USA: Paramount+ | Usual rights holder |
+| Football, other leagues | No guess; links to Live Soccer TV's per-match broadcaster listings | — |
+
+Add a competition: add a rule to `RULES` (a `test` function plus a country → provider ids map). Add a service: add it to `PROVIDERS`.
+
+## Playback status (tested 16 Dec 2026 with /api/probe)
+**Plays inside LiveSports** (free, publicly offered streams):
+| Channel | Status | Max resolution |
+|---|---|---|
+| beIN SPORTS XTRA | Working | 1080p |
+| beIN SPORTS XTRA Español | Working | 1080p |
+| L'Équipe | Working | 1080p |
+| Cricket Gold | Working | 1080p |
+| Garage TV | Working | unknown |
+| DW News | Working | 1080p |
+| CazéTV, Real Madrid TV, DAZN Combat, Red Bull TV, Al Jazeera, France 24 | Offline at test time (the auto-checker hides them until they respond again) | — |
+
+These are general channels. They show live match footage only when they hold that match's rights, which is uncommon for big fixtures.
+
+**Requires the official provider** (opens in its own app or site; cannot be embedded): JioHotstar/Star Sports, Willow TV, TNT Sports, Sky Sports, Kayo, T Sports, Toffee, Astro/sooka, Peacock, Paramount+.
+
+To get actual live match footage of these fixtures inside LiveSports, you need a distribution licence (see "What permission each one needs" above). The licensed stream URL then goes into `CHANNELS` with a `servers` entry, and `channelsForMatch()` in `lib/data.js` maps it to the matches it covers.
