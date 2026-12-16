@@ -1,6 +1,6 @@
 import { Inter, Rajdhani } from 'next/font/google'
-import Script from 'next/script'
 import './globals.css'
+import AppAds from '../components/AppAds'
 import { ADSENSE_CLIENT, GOOGLE_VERIFICATION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '../lib/site'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -50,15 +50,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
-        {ADSENSE_CLIENT && (
-          <Script
-            id="adsense"
-            async
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          />
-        )}
+        <AppAds />
       </body>
     </html>
   )

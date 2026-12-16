@@ -4,6 +4,7 @@ import { usePlan, PRO_PRICE } from '../lib/plan'
 import { ADSENSE_CLIENT, ADSENSE_SLOT_BANNER } from '../lib/site'
 import Icon from './Icon'
 import { BrandMark } from './Brand'
+import { isApp } from './AppAds'
 
 // Placeholder creatives. Replace the inside of <AdBanner> / <AdBreak> with your ad network
 // (e.g. Google AdSense for banners, Google IMA for video ads) once you have an account.
@@ -41,9 +42,12 @@ function AdSenseUnit({ slim }) {
 
 export function AdBanner({ onGoPro, index = 0, slim = false }) {
   const { pro } = usePlan()
+  const [app, setApp] = useState(false)
+  useEffect(() => setApp(isApp()), [])
   if (pro) return null
+  // In the Android app, AdMob runs natively — AdSense units are not allowed there.
   // Until AdSense approves the site and a banner slot exists, keep the house creatives (no blank boxes)
-  if (ADSENSE_CLIENT && ADSENSE_SLOT_BANNER) return <AdSenseUnit slim={slim} />
+  if (!app && ADSENSE_CLIENT && ADSENSE_SLOT_BANNER) return <AdSenseUnit slim={slim} />
   const c = CREATIVES[index % CREATIVES.length]
   return (
     <div className={`adbanner ${slim ? 'slim' : ''}`} style={{ background: c.bg }}>

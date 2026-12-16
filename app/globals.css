@@ -112,7 +112,7 @@ img { display: block; }
 .icon-btn.round { border-radius: 50%; background: var(--surface2); }
 .icon-btn.round:hover { background: var(--surface3); }
 
-.content { padding: 12px 12px calc(var(--bn) + 24px); min-width: 0; }
+.content { padding: 12px 12px calc(var(--bn) + 24px + var(--appad, 0px)); min-width: 0; }
 
 /* ── Marquee ───────────────────────────────────────── */
 .marquee {
@@ -233,7 +233,7 @@ img { display: block; }
 
 /* ── Bottom nav ────────────────────────────────────── */
 .bottomnav {
-  position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; height: var(--bn);
+  position: fixed; left: 10px; right: 10px; bottom: calc(10px + var(--appad, 0px)); z-index: 60; height: var(--bn);
   display: grid; grid-template-columns: repeat(4, 1fr);
   background: rgba(18, 27, 47, .96); backdrop-filter: blur(16px);
   border: 1px solid var(--border2); border-radius: 26px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
@@ -705,3 +705,24 @@ img { display: block; }
 .lc-ov { color: var(--dim); font-weight: 700; padding-top: 4px; }
 .lc-line b { color: #fff; font-weight: 600; }
 .lc-line p { margin: 3px 0 0; color: var(--dim); line-height: 1.45; }
+
+/* ── Licensed (pay-TV) channels ─────────────────────── */
+.ch-logo { display: grid; place-items: center; flex-shrink: 0; border-radius: 12px; color: #fff; font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; line-height: 1; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.cstat.lock { background: rgba(161, 98, 7, .18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, .35); white-space: nowrap; }
+.lic { border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--border2); }
+.lic-hero { display: flex; align-items: center; gap: 16px; padding: 22px 20px; background: linear-gradient(135deg, var(--brand), #07103a 80%); }
+.lic-hero h3 { margin: 0; font-family: var(--font-display); font-size: 24px; color: #fff; }
+.lic-hero p { margin: 2px 0 0; color: rgba(255, 255, 255, .8); font-size: 14px; }
+.lic-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+.lic-why { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.lic-why b { color: var(--text); }
+.lic-links { display: grid; gap: 8px; }
+.lic-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); text-decoration: none; }
+.lic-link:hover { border-color: var(--accent); }
+.lic-link span:first-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lic-link small { color: var(--muted); font-size: 12px; }
+.lic-go { color: var(--accent); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.lic-link.static { opacity: .85; }
+.lic-regions, .lic-note { margin: 0; font-size: 13px; color: var(--muted); }
+.lic-note a { color: var(--accent); }
+.tv-stage.unstick { position: static; }

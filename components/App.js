@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CHANNELS, CHANNEL_CATEGORIES, SPORTS } from '../lib/data'
+import { CHANNELS, CHANNEL_CATEGORIES, LICENSED_CHANNELS, SPORTS } from '../lib/data'
 import { isRecent, matchPath } from '../lib/format'
 import { check } from '../lib/streams'
 import Icon from './Icon'
@@ -319,7 +319,8 @@ export default function App({ initialMatches = [], initialMatchId = null }) {
                 <span className="cat-text"><b>Live Events</b><small>{liveCount} live now</small></span>
               </button>
               {CHANNEL_CATEGORIES.map((c) => {
-                const n = c.id === 'all' ? CHANNELS.length : CHANNELS.filter((ch) => ch.group === c.id).length
+                const all = [...CHANNELS, ...LICENSED_CHANNELS]
+                const n = c.id === 'all' ? all.length : c.id === 'premium' ? LICENSED_CHANNELS.length : all.filter((ch) => ch.group === c.id).length
                 return (
                   <button key={c.id} className="cat" onClick={() => go('tv', c.id)}>
                     <span className="cat-ico" style={{ background: c.color }}>{c.icon}</span>
