@@ -1,2 +1,6 @@
 node_modules/
 .next/
+
+# Admin-managed broadcast sources (local dev) and env files
+data/sources.local.json
+.env*.local

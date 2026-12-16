@@ -7,7 +7,7 @@ import { COUNTRIES, officialSources } from '../lib/broadcasters'
 
 const KEY = 'lf_country'
 
-function useCountry() {
+export function useCountry() {
   const [country, setCountry] = useState('')
   useEffect(() => {
     let saved = ''

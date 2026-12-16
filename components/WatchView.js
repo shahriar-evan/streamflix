@@ -10,6 +10,7 @@ import { AdBanner } from './Ads'
 import usePlayer from './usePlayer'
 import LiveCentre from './LiveCentre'
 import WatchLive from './WatchLive'
+import MatchBroadcast from './MatchBroadcast'
 
 export function ChanStatus({ ch }) {
   const st = channelStatus(ch)
@@ -53,7 +54,7 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
         {channels.length ? (
           <PlayerPanel player={player} adKey={match.id} allServers />
         ) : match.status !== 'finished' ? (
-          <WatchLive match={match} />
+          <MatchBroadcast match={match} onBack={onBack} />
         ) : (
           noStream
         )}
