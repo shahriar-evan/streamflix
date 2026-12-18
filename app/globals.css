@@ -872,3 +872,18 @@ img { display: block; }
 .adm-actions { display: flex; gap: 10px; margin-top: 18px; }
 .adm-preview { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
 @media (max-width: 640px) { .adm-grid { grid-template-columns: 1fr; } }
+
+/* ── Pro checkout (ShadhinPay) ── */
+.pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.pay-m { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border2); background: rgba(255,255,255,.04); color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+.pay-m b { font-size: 16px; }
+.pay-m small { color: var(--muted); font-size: 12px; }
+.pay-m.on { border-color: #f5b301; background: rgba(245,179,1,.1); }
+.pay-bkash { color: #e2136e; }
+.pay-phone { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.pay-phone input { background: #0a1020; border: 1px solid var(--border2); color: var(--text); border-radius: 10px; padding: 12px; font: inherit; font-size: 16px; letter-spacing: .5px; }
+.pay-err { color: #ff7b7b; font-size: 13px; margin: 0 0 10px; }
+.pay-note { color: var(--muted); font-size: 12px; margin: 10px 0 0; text-align: center; }
+.pro-toast { position: fixed; z-index: 200; left: 50%; top: 18px; transform: translateX(-50%); max-width: min(560px, calc(100% - 24px)); padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.4); cursor: pointer; background: #1e3a24; color: #b8f0c0; border: 1px solid #2e7d32; }
+.pro-toast.warn { background: #3a3117; color: #f5d76e; border-color: #8a6d1a; }
+.pro-toast.err { background: #3a1717; color: #ffb3b3; border-color: #8a1a1a; }

@@ -1,6 +1,7 @@
 import { Inter, Rajdhani } from 'next/font/google'
 import './globals.css'
 import AppAds from '../components/AppAds'
+import ProReturn from '../components/ProReturn'
 import { ADSENSE_CLIENT, GOOGLE_VERIFICATION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '../lib/site'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <AppAds />
+        <ProReturn />
       </body>
     </html>
   )
