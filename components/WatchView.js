@@ -11,6 +11,8 @@ import usePlayer from './usePlayer'
 import LiveCentre from './LiveCentre'
 import WatchLive from './WatchLive'
 import MatchBroadcast from './MatchBroadcast'
+import OfficialPlayer from './OfficialPlayer'
+import useOfficialStreams from './useOfficialStreams'
 
 export function ChanStatus({ ch }) {
   const st = channelStatus(ch)
@@ -28,6 +30,10 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
     if (channels.length) player.start(channels)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [match.id])
+
+  // Official YouTube broadcast of this exact match, when one is on air
+  const official = useOfficialStreams(match)
+  const hasOfficial = official.streams.length > 0
 
   const sport = sportOf(match.sport)
   const showScore = match.status !== 'upcoming' && match.team1?.score !== ''
@@ -51,7 +57,13 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
           </div>
         </div>
 
-        {channels.length ? (
+        {match.status === 'live' && !official.loading && !hasOfficial && (
+          <p className="op-none" role="status">Official live broadcast is currently unavailable.</p>
+        )}
+        {hasOfficial ? (
+          <OfficialPlayer key={match.id} title={match.team1 ? `${match.team1.name} vs ${match.team2.name}` : match.title}
+            streams={official.streams} onDead={official.markDead} onRefresh={official.refresh} />
+        ) : channels.length ? (
           <PlayerPanel player={player} adKey={match.id} allServers />
         ) : match.status !== 'finished' ? (
           <MatchBroadcast match={match} onBack={onBack} />
@@ -83,7 +95,7 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
 
         <AdBanner onGoPro={goPro} index={1} />
 
-        {channels.length > 0 && <section className="block">
+        {channels.length > 0 && !hasOfficial && <section className="block">
           <h3 className="block-title">Free channels <span>{channels.length}</span></h3>
           <p className="block-hint">The highest-resolution working channel plays automatically. Tap another to switch.</p>
           <div className="chan-chips">
@@ -97,7 +109,7 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
             ))}
           </div>
         </section>}
-        {channels.length > 0 && match.status !== 'finished' && <WatchLive match={match} compact />}
+        {(channels.length > 0 || hasOfficial) && match.status !== 'finished' && <WatchLive match={match} compact />}
       </div>
 
       <aside className="watch-side">

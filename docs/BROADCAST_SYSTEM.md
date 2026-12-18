@@ -58,3 +58,15 @@ Expect them to ask for: a registered company, target territories, audience size,
 
 - Any live match page: `…/match/<slug>?test=1` shows the three TEST sources.
 - `/admin` → Test on a row plays that source in a preview.
+
+## Official YouTube live broadcasts (automatic)
+
+For every live match, `/api/official-live` looks for a live video on the channels in
+`lib/officialChannels.js`, and checks that it is live, public, embeddable and about this match
+(`lib/ytMatch.js`). The match page plays it and moves to the next one when it ends.
+
+Setup: create a Google Cloud project, enable **YouTube Data API v3**, create an API key restricted
+to that API, and set it as `YOUTUBE_API_KEY` (Vercel → Production, then redeploy).
+Without the key the lookup is off and the page shows the official broadcaster links.
+
+Check the matching rules with `node scripts/test-yt-match.mjs`.

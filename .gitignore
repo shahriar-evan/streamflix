@@ -4,3 +4,6 @@ node_modules/
 # Admin-managed broadcast sources (local dev) and env files
 data/sources.local.json
 .env*.local
+
+# Match-to-stream mappings (local dev)
+data/stream-map.local.json

@@ -887,3 +887,23 @@ img { display: block; }
 .pro-toast { position: fixed; z-index: 200; left: 50%; top: 18px; transform: translateX(-50%); max-width: min(560px, calc(100% - 24px)); padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.4); cursor: pointer; background: #1e3a24; color: #b8f0c0; border: 1px solid #2e7d32; }
 .pro-toast.warn { background: #3a3117; color: #f5d76e; border-color: #8a6d1a; }
 .pro-toast.err { background: #3a1717; color: #ffb3b3; border-color: #8a1a1a; }
+
+/* ─── Official YouTube broadcast player ─── */
+.op { background: #05070f; border: 1px solid var(--line, rgba(255,255,255,.1)); border-radius: var(--radius); overflow: hidden; color: #fff; }
+.op-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px; }
+.op-title { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.op-chips { display: flex; gap: 8px; padding: 0 14px 12px; overflow-x: auto; scrollbar-width: none; }
+.op-chips::-webkit-scrollbar { display: none; }
+.op-video { position: relative; aspect-ratio: 16/9; background: #000; }
+.op-frame, .op-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.op-fail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #05070f; }
+.op-fail a { color: #fff; text-decoration: underline; }
+.op-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; }
+.op-bar input { width: 100px; accent-color: var(--accent); }
+.op-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+.op-btn:hover { background: rgba(255,255,255,.18); }
+.op-src { margin-left: auto; white-space: nowrap; color: #aab3c8; font-size: 12px; }
+.op:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.op:fullscreen .op-video { flex: 1; aspect-ratio: auto; min-height: 0; }
+.op-none { margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); color: #aab3c8; font-size: 14px; text-align: center; }
+@media (max-width: 640px) { .op-src, .op-bar input { display: none; } .op-full { margin-left: auto; } }

@@ -49,7 +49,7 @@ export default function LiveCentre({ match, fallback = null }) {
         <div className="lc-rates">
           {s.rr != null && <span>CRR <b>{Number(s.rr).toFixed(2)}</b></span>}
           {s.target > 0 && <span>Target <b>{s.target}</b></span>}
-          {s.target > 0 && need > 0 && <span className="lc-need">Need {need} from {ballsLeft} balls</span>}
+          {match.status === 'live' && s.wkts < 10 && ballsLeft > 0 && s.target > 0 && need > 0 && <span className="lc-need">Need {need} from {ballsLeft} balls</span>}
         </div>
       </div>
 
