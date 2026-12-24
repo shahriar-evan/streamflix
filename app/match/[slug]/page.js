@@ -2,6 +2,7 @@
 // Server-rendered with its own title, description and structured data, so each match can rank on Google.
 import { notFound } from 'next/navigation'
 import App from '../../../components/App'
+import SiteFooter from '../../../components/SiteFooter'
 import { getMatches } from '../../../lib/matches'
 import { idFromSlug, matchPath } from '../../../lib/format'
 import { sportOf } from '../../../lib/data'
@@ -99,7 +100,7 @@ export default async function MatchPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(match)) }} />
       <h1 className="sr-only">{nameOf(match)} live score — {match.league}</h1>
-      <App initialMatches={matches} initialMatchId={match.id} />
+      <App initialMatches={matches} initialMatchId={match.id} footer={<SiteFooter />} />
     </>
   )
 }

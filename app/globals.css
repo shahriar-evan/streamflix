@@ -907,3 +907,30 @@ img { display: block; }
 .op:fullscreen .op-video { flex: 1; aspect-ratio: auto; min-height: 0; }
 .op-none { margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.05); color: #aab3c8; font-size: 14px; text-align: center; }
 @media (max-width: 640px) { .op-src, .op-bar input { display: none; } .op-full { margin-left: auto; } }
+
+/* ─── Information and news pages, site footer ─── */
+.info { max-width: 820px; margin: 0 auto; padding: 0 18px var(--appad, 0px); }
+.info-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.info-main { padding: 30px 0 20px; line-height: 1.7; font-size: 16px; overflow-wrap: anywhere; }
+.info-main h1 { font-family: var(--font-display); font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
+.info-main h2 { font-family: var(--font-display); font-size: 22px; line-height: 1.25; margin: 28px 0 6px; }
+.info-main p { margin: 0 0 14px; }
+.info-main ul { margin: 0 0 14px; padding-left: 22px; list-style: disc; }
+.info-main li { margin: 4px 0; }
+.info-main p a, .info-main li a { color: #9db8ff; text-decoration: underline; }
+.info-main .info-meta { color: var(--muted); font-size: 14px; }
+.news-item { display: block; padding: 18px 0; border-bottom: 1px solid var(--border); color: inherit; }
+.news-item h2 { margin: 0 0 4px; }
+.news-item:hover h2 { color: #9db8ff; }
+.news-item p { margin: 0 0 4px; }
+.news-item small { color: var(--muted); }
+.site-foot { margin-top: 36px; padding: 18px 0 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 6px; }
+.site-foot a { padding: 8px 0; color: var(--text); }
+.site-foot a:hover { text-decoration: underline; }
+.adm-post { max-width: 820px; }
+.adm-post label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.adm-post textarea { background: #0a1020; border: 1px solid var(--border2); color: var(--text); border-radius: 8px; padding: 9px 11px; font: inherit; font-size: 15px; line-height: 1.6; resize: vertical; }
+.adm-prev { margin-top: 24px; border-top: 1px solid var(--border2); }
+.info-top a { color: var(--text); }
+.adm p.muted a { color: #9db8ff; }

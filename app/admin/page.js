@@ -1,6 +1,8 @@
 'use client'
 // Admin: manage the broadcast sources the match-page player offers.
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import AdminLogin from '../../components/AdminLogin'
 import BroadcastPlayer from '../../components/BroadcastPlayer'
 import { EMPTY_SOURCE, QUALITIES, SOURCE_TYPES, isPlayable, normalizeSource } from '../../lib/sources'
 
@@ -10,34 +12,6 @@ const STORAGE = {
   seed: 'Read-only: connect a Vercel Blob store to save changes',
 }
 const csv = (a) => (Array.isArray(a) ? a.join(', ') : a || '')
-
-function Login({ onDone }) {
-  const [pw, setPw] = useState('')
-  const [err, setErr] = useState('')
-  const [info, setInfo] = useState(null)
-  useEffect(() => { fetch('/api/admin/login').then((r) => r.json()).then(setInfo).catch(() => {}) }, [])
-  const submit = async (e) => {
-    e.preventDefault()
-    setErr('')
-    const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw }) })
-    const d = await r.json().catch(() => ({}))
-    r.ok ? onDone() : setErr(d.error || 'Sign-in failed')
-  }
-  return (
-    <form className="adm-login" onSubmit={submit}>
-      <h1>Broadcast sources</h1>
-      {info && !info.configured ? (
-        <p className="adm-warn">Set an <code>ADMIN_PASSWORD</code> environment variable (8+ characters) on the server to enable the admin panel.</p>
-      ) : (
-        <>
-          <input type="password" placeholder="Admin password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
-          <button className="adm-btn primary" type="submit">Sign in</button>
-          {err && <p className="adm-err">{err}</p>}
-        </>
-      )}
-    </form>
-  )
-}
 
 function Status({ s }) {
   if (s.test) return <span className="adm-tag test">TEST</span>
@@ -115,7 +89,8 @@ export default function AdminPage() {
   const load = async () => {
     const r = await fetch('/api/admin/sources', { cache: 'no-store' })
     if (r.status === 401) return setAuth(false)
-    const d = await r.json()
+    const d = await r.json().catch(() => ({}))
+    if (!r.ok) return setMsg('The saved sources could not be read. Reload to try again.')
     setData(d)
     setAuth(true)
   }
@@ -138,8 +113,8 @@ export default function AdminPage() {
   const remove = (s) => { if (confirm(`Delete ${s.channel}?`)) save({ ...data, sources: data.sources.filter((x) => x.id !== s.id) }) }
   const logout = async () => { await fetch('/api/admin/login', { method: 'DELETE' }); setAuth(false); setData(null) }
 
-  if (auth === null || (auth && !data)) return <main className="adm"><p className="muted">Loading…</p></main>
-  if (!auth) return <main className="adm"><Login onDone={load} /></main>
+  if (auth === null || (auth && !data)) return <main className="adm"><p className="muted">{msg || 'Loading…'}</p></main>
+  if (!auth) return <main className="adm"><AdminLogin title="Broadcast sources" onDone={load} /></main>
 
   const sorted = [...data.sources].sort((a, b) => a.test - b.test || a.priority - b.priority)
   return (
@@ -147,7 +122,7 @@ export default function AdminPage() {
       <header className="adm-head">
         <div>
           <h1>Broadcast sources</h1>
-          <p className="muted">{STORAGE[data.storage]} · {data.sources.filter((s) => s.enabled && isPlayable(s) && !s.test).length} licensed streams live</p>
+          <p className="muted">{STORAGE[data.storage]} · {data.sources.filter((s) => s.enabled && isPlayable(s) && !s.test).length} licensed streams live · <Link href="/admin/news">News posts</Link></p>
         </div>
         <span className="adm-spacer" />
         {msg && <span className="adm-msg">{msg}</span>}

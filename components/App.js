@@ -31,7 +31,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
 }
 
-export default function App({ initialMatches = [], initialMatchId = null }) {
+export default function App({ initialMatches = [], initialMatchId = null, footer = null }) {
   const [splash, setSplash] = useState(true)
   const [tab, setTab] = useState('home')
   const [sport, setSport] = useState('all')
@@ -338,6 +338,7 @@ export default function App({ initialMatches = [], initialMatchId = null }) {
           ) : (
             <Highlights sport="all" onGoPro={() => go('pricing')} />
           )}
+          {footer}
         </main>
       </div>
 
