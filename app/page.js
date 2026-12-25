@@ -45,7 +45,7 @@ export default async function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(matches)) }} />
       <h1 className="sr-only">{SITE_NAME} — live scores, fixtures, results and highlights for football, cricket, NBA, NHL, NFL and UFC</h1>
-      <App initialMatches={matches} footer={<SiteFooter />} />
+      <App initialMatches={matches} renderedAt={Date.now()} footer={<SiteFooter />} />
     </>
   )
 }

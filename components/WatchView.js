@@ -2,8 +2,8 @@
 import { useEffect, useMemo } from 'react'
 import { channelsForMatch, sportOf } from '../lib/data'
 import { channelStatus, qualityLabel } from '../lib/streams'
-import { formatDate, formatTime } from '../lib/format'
 import Icon from './Icon'
+import LocalTime from './LocalTime'
 import MatchCard, { StatusBadge, TeamLogo } from './MatchCard'
 import PlayerPanel, { goPro } from './PlayerPanel'
 import { AdBanner } from './Ads'
@@ -74,7 +74,7 @@ export default function WatchView({ match, others, onBack, onOpen, player: exter
 
         <div className="scoreboard">
           <StatusBadge m={match} />
-          {match.status !== 'upcoming' && <span className="sb-when" suppressHydrationWarning>Started {formatTime(match.start)} · {formatDate(match.start)}</span>}
+          {match.status !== 'upcoming' && <span className="sb-when">Started <LocalTime iso={match.start} /> · <LocalTime iso={match.start} date /></span>}
           {match.team1 ? (
             <div className="sb-teams">
               <div className="sb-team"><TeamLogo team={match.team1} size={56} /><span>{match.team1.name}</span></div>

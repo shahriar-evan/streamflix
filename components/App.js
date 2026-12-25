@@ -31,12 +31,14 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
 }
 
-export default function App({ initialMatches = [], initialMatchId = null, footer = null }) {
+export default function App({ initialMatches = [], initialMatchId = null, renderedAt = 0, footer = null }) {
   const [splash, setSplash] = useState(true)
   const [tab, setTab] = useState('home')
   const [sport, setSport] = useState('all')
   const [filter, setFilter] = useState('recent')
   const [matches, setMatches] = useState(initialMatches)
+  // The page HTML is cached, so the first render must use the server's clock, not the visitor's
+  const [now, setNow] = useState(renderedAt)
   const [loading, setLoading] = useState(initialMatches.length === 0)
   const [error, setError] = useState(false)
   const [watching, setWatching] = useState(() => (initialMatchId && initialMatches.find((m) => m.id === initialMatchId)) || null)
@@ -79,6 +81,7 @@ export default function App({ initialMatches = [], initialMatchId = null, footer
   }, [])
 
   const load = useCallback(async () => {
+    setNow(Date.now())
     try {
       const r = await fetch('/api/matches', { cache: 'no-store' })
       const d = await r.json()
@@ -147,11 +150,11 @@ export default function App({ initialMatches = [], initialMatchId = null, footer
   const lists = useMemo(() => {
     const live = bySport.filter((m) => m.status === 'live')
     const upcoming = bySport.filter((m) => m.status === 'upcoming')
-    const recent = bySport.filter((m) => isRecent(m))
+    const recent = bySport.filter((m) => isRecent(m, now))
     const order = { live: 0, upcoming: 1, finished: 2 }
     recent.sort((a, b) => order[a.status] - order[b.status] || new Date(a.start) - new Date(b.start))
     return { live, upcoming, recent, all: bySport }
-  }, [bySport])
+  }, [bySport, now])
   const shown = lists[filter]
   const featured = useMemo(() => {
     const live = matches.filter((m) => m.status === 'live' && m.team1)

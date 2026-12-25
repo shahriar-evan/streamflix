@@ -1,8 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { sportOf } from '../lib/data'
-import { colorFor, formatDate, formatTime, initials, matchPath } from '../lib/format'
+import { colorFor, initials, matchPath } from '../lib/format'
 import Icon from './Icon'
+import LocalTime from './LocalTime'
 
 export function TeamLogo({ team, size = 52 }) {
   // 0 = main logo, 1 = backup (country flag), 2 = initials
@@ -44,14 +45,14 @@ export function StatusBadge({ m }) {
     return (
       <span className="mstatus">
         <span className="ft-pill">{m.sport === 'cricket' ? 'Result' : 'FT'}</span>
-        <span className="mdate" suppressHydrationWarning>{formatDate(m.start)}</span>
+        <span className="mdate"><LocalTime iso={m.start} date /></span>
       </span>
     )
   }
   return (
     <span className="mstatus">
-      <span className="mtime" suppressHydrationWarning>{formatTime(m.start)}</span>
-      <span className="mdate" suppressHydrationWarning>{formatDate(m.start)}</span>
+      <span className="mtime"><LocalTime iso={m.start} /></span>
+      <span className="mdate"><LocalTime iso={m.start} date /></span>
     </span>
   )
 }

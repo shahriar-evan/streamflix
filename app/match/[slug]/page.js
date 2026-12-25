@@ -100,7 +100,7 @@ export default async function MatchPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(match)) }} />
       <h1 className="sr-only">{nameOf(match)} live score — {match.league}</h1>
-      <App initialMatches={matches} initialMatchId={match.id} footer={<SiteFooter />} />
+      <App initialMatches={matches} initialMatchId={match.id} renderedAt={Date.now()} footer={<SiteFooter />} />
     </>
   )
 }
